@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarangini Packaging — Company Story</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      --bg-solid: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea, code {
+      font-family: var(--font-main);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* --- HERO / FIRST PAGE STYLE --- */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-pill {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-banner h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-story {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #f1f5f9;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .hero-stat {
+      background: #ffffff;
+      color: var(--text);
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-stat .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .hero-stat .stat-value { font-size: 22px; font-weight: 800; margin-top: 3px; }
+    .hero-stat .stat-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* --- REST OF PAGE --- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      font-size: 17px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 300px;
+      width: 100%;
+    }
+
+    /* --- FINANCIAL SUMMARY TABLE --- */
+    .table-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .table-card-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(90deg, #f8fafc 0%, #eff6ff 100%);
+    }
+
+    .table-card-header h2 {
+      margin-bottom: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    table.clean-table thead th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 13px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    table.clean-table tbody td {
+      padding: 13px 20px;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    table.clean-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.clean-table tbody tr {
+      transition: background 0.15s ease;
+    }
+
+    table.clean-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    table.clean-table tbody tr.missing-row {
+      background: #f8fafc;
+      color: #94a3b8;
+    }
+
+    table.clean-table tbody tr.missing-row td {
+      font-style: normal;
+    }
+
+    .fy-badge {
+      display: inline-block;
+      font-weight: 700;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .rev-cell {
+      font-weight: 600;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pl-pill.profit {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .pl-pill.loss {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    .pl-pill.empty {
+      background: #f1f5f9;
+      color: #94a3b8;
+    }
+
+    .note-badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+      background: #f8fafc;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* --- 2-COLUMN COMPACT TIMELINE --- */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 28px;
+      align-items: start;
+    }
+
+    .tl-item {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tl-item:hover {
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .tl-item.warn {
+      background: var(--amber-soft);
+      border-color: #fde68a;
+      border-left-color: var(--amber);
+    }
+
+    .tl-item.bad {
+      background: var(--red-soft);
+      border-color: #fecaca;
+      border-left-color: var(--red);
+    }
+
+    .tl-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .tl-desc {
+      font-size: 12.5px;
+      color: #475569;
+      padding-top: 6px;
+      margin-top: 6px;
+      border-top: 1px dashed rgba(100, 116, 139, 0.25);
+    }
+    .tl-item.bad .tl-desc { color: #b91c1c; }
+
+    .tl-details summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+    }
+    .tl-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .tl-arrow {
+      display: inline-block;
+      font-size: 10px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .tl-details[open] .tl-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* --- DATA QUALITY: AUDIT LOG TABLE (DISTINCT STYLE) --- */
+    .dq-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dq-header h2 {
+      margin-bottom: 0;
+    }
+
+    .dq-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .dq-filter-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dq-filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .dq-filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .dq-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    table.dq-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.dq-table thead th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    table.dq-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    table.dq-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.dq-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .dq-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .dq-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dq-status.error { color: #b91c1c; }
+    .dq-status.error .dq-dot { background: var(--red); }
+    .dq-status.warn { color: #b45309; }
+    .dq-status.warn .dq-dot { background: var(--amber); }
+    .dq-status.fixed { color: #047857; }
+    .dq-status.fixed .dq-dot { background: var(--green); }
+
+    .dq-issue-name {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .dq-issue-detail {
+      color: #475569;
+    }
+    .dq-issue-detail code {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* --- JSON INPUT --- */
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button.primary {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    button.secondary {
+      background: var(--bg-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+    .alert.error {
+      display: block;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #fecaca;
+    }
+    .alert.ok {
+      display: block;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #a7f3d0;
+    }
+
+    @media (max-width: 640px) {
+      .hero-banner { padding: 20px 16px; }
+      .hero-banner h1 { font-size: 22px; }
+      .chart-wrap { height: 240px; }
+      .timeline { grid-template-columns: 1fr; gap: 14px; }
+      .dq-issue-name { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero-banner">
+      <div class="hero-top">
+        <span class="hero-pill">Normalized to ₹ Lakhs</span>
+      </div>
+      <h1 id="companyName">Tarangini Packaging Private Limited</h1>
+      <div class="hero-story" id="storyText"></div>
+      <div class="hero-stats" id="statsGrid"></div>
+    </section>
+
+    <!-- 2. Revenue & Profit Chart -->
+    <section class="card">
+      <h2>
+        Revenue, Profit &amp; Loss (₹ Lakhs)
+        <button id="fixTypoBtn" class="toggle-btn active" onclick="toggleTypoFix()">
+          Unit Typo Fix: ON
+        </button>
+      </h2>
+      <div class="chart-wrap">
+        <canvas id="financeChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 3. Financial Summary Table -->
+    <section class="card table-card">
+      <div class="table-card-header">
+        <h2>Cleaned Financial Summary</h2>
+        <span id="fyRangeBadge" style="font-size: 12px; font-weight: 600; color: var(--accent); background: #ffffff; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);">
+          FY 2016–17 to FY 2024–25
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Financial Year</th>
+              <th style="text-align: right;">Revenue (₹L)</th>
+              <th style="text-align: right;">Profit / Loss (₹L)</th>
+              <th>Source / Data Note</th>
+            </tr>
+          </thead>
+          <tbody id="financeTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Company Timeline (2-Column Grid) -->
+    <section class="card">
+      <h2>Chronological Timeline</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- 5. Data Quality & Problems Found (Audit Log Table) -->
+    <section class="card">
+      <div class="dq-header">
+        <h2>Data Quality &amp; Problems Found</h2>
+        <div class="dq-filters" id="dqFilters"></div>
+      </div>
+      <div class="dq-table-wrap">
+        <table class="dq-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Check / Issue</th>
+              <th>Details &amp; Action Taken</th>
+            </tr>
+          </thead>
+          <tbody id="issuesList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Test Custom / Bad JSON Input -->
+    <section class="card">
+      <h2>Test Your Own JSON Input</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">
+        Paste any filings JSON below (or try empty text, invalid JSON, or huge input to see how the page handles errors).
+      </p>
+      <textarea id="jsonInput" placeholder='{"company": "...", "filings": [...]}'></textarea>
+      <div class="btn-row">
+        <button class="primary" onclick="loadFromTextarea()">Load JSON</button>
+        <button class="secondary" onclick="resetSample()">Reset to Tarangini Data</button>
+      </div>
+      <div id="inputAlert" class="alert"></div>
+    </section>
+  </div>
+
+  <script>
+    // Force Chart.js to use the exact same font as the rest of the page
+    Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+    const SAMPLE_DATA = {
+      note: "This company and every figure are made up.",
+      company: "Tarangini Packaging Private Limited",
+      filings: [
+        { id: "S1001", form: "Incorporation", filed: "2016-07-11", financial_year: null, directors: ["Meera Joshi", "Arvind Rao"], capital_inr: 100000 },
+        { id: "S1014", form: "Accounts", filed: "2017-10-28", financial_year: "2016-17", unit: "rupees", revenue: 1840000, profit: -310000 },
+        { id: "S1015", form: "Annual return", filed: "2017-11-26", financial_year: "2016-17", shareholders: 2 },
+        { id: "S1042", form: "Accounts", filed: "2018-10-30", financial_year: "2017-18", unit: "lakhs", revenue: 96.4, profit: 4.1 },
+        { id: "S1043", form: "Annual return", filed: "2018-11-29", financial_year: "2017-18", shareholders: 2 },
+        { id: "S1077", form: "Share allotment", filed: "2019-02-15", financial_year: null, shares: 15000, raised_inr: 4500000 },
+        { id: "S1081", form: "Accounts", filed: "29/10/2019", financial_year: "2018-19", unit: "lakhs", revenue: 214.7, profit: 18.2 },
+        { id: "S1081", form: "Accounts", filed: "2019-10-29", financial_year: "2018-19", unit: "lakhs", revenue: 214.7, profit: 18.2 },
+        { id: "S1102", form: "Loan registered", filed: "2020-01-20", financial_year: null, lender: "Sample Bank", amount_inr: 12000000 },
+        { id: "S1129", form: "Accounts", filed: "2021-01-12", financial_year: "2019-20", unit: "lakhs", revenue: 198.3, profit: -22.6 },
+        { id: "S1130", form: "Director left", filed: "2020-12-02", financial_year: null, name: "Arvind Rao" },
+        { id: "S1131", form: "Director joined", filed: "2020-12-02", financial_year: null, name: "Farah Khan" },
+        { id: "S1166", form: "Accounts", filed: "2022-10-27", financial_year: "2021-22", unit: "lakhs", revenue: 402.9, profit: 31.5 },
+        { id: "S1171", form: "Accounts", filed: "2022-12-15", financial_year: "2021-22", unit: "lakhs", revenue: 412.9, profit: 29.8, note: "Revised" },
+        { id: "S1190", form: "Loan repaid", filed: "2019-06-30", financial_year: null, lender: "Sample Bank", amount_inr: 12000000 },
+        { id: "S1204", form: "Accounts", filed: "2023-10-29", financial_year: "2022-23", unit: "crores", revenue: 6.38, profit: 0.54 },
+        { id: "S1205", form: "Annual return", filed: "2023-11-28", financial_year: "2022-23", shareholders: 5 },
+        { id: "S1239", form: "Accounts", filed: "2024-10-30", financial_year: "2023-24", unit: "lakhs", revenue: 8.91, profit: 0.77 },
+        { id: "S1266", form: "Accounts", filed: "2025-10-30", financial_year: "2024-25", unit: "lakhs", revenue: 1124.6, profit: 102.3 }
+      ]
+    };
+
+    let currentData = SAMPLE_DATA;
+    let applyTypoFix = true;
+    let chartInstance = null;
+    let issueFilter = "all";
+
+    function parseDate(str) {
+      if (!str) return null;
+      if (/^\d{2}\/\d{2}\/\d{4}$/.test(str)) {
+        const [d, m, y] = str.split("/");
+        return `${y}-${m}-${d}`;
+      }
+      return str;
+    }
+
+    function toLakhs(val, unit) {
+      if (typeof val !== "number") return null;
+      if (unit === "rupees") return val / 100000;
+      if (unit === "crores") return val * 100;
+      return val;
+    }
+
+    function processData(data) {
+      const issues = [];
+      const seenIds = new Set();
+      const deduped = [];
+
+      for (const f of data.filings) {
+        const isoDate = parseDate(f.filed);
+        if (f.filed !== isoDate) {
+          issues.push({
+            type: "fixed",
+            label: "Auto-Fixed",
+            title: `Date format fixed (${f.id})`,
+            desc: `Converted <code>${f.filed}</code> to ISO format <code>${isoDate}</code>.`
+          });
+        }
+        if (seenIds.has(f.id)) {
+          issues.push({
+            type: "fixed",
+            label: "Auto-Fixed",
+            title: `Duplicate filing removed (${f.id})`,
+            desc: `${f.form} for FY ${f.financial_year || "N/A"} appeared twice and was deduplicated.`
+          });
+          continue;
+        }
+        seenIds.add(f.id);
+        deduped.push({ ...f, isoDate });
+      }
+
+      const loanReg = deduped.find(f => f.form === "Loan registered");
+      const loanRepay = deduped.find(f => f.form === "Loan repaid");
+      if (loanReg && loanRepay && loanRepay.isoDate < loanReg.isoDate) {
+        issues.push({
+          type: "error",
+          label: "Error",
+          title: "Impossible loan date order",
+          desc: `${loanRepay.id} (Loan repaid on ${loanRepay.isoDate}) is dated <em>before</em> ${loanReg.id} (Loan registered on ${loanReg.isoDate}). Likely a year typo in the filing.`
+        });
+      }
+
+      const accountsByYear = {};
+      for (const f of deduped) {
+        if (f.form !== "Accounts" || !f.financial_year) continue;
+        let rev = toLakhs(f.revenue, f.unit);
+        let prof = toLakhs(f.profit, f.unit);
+        let note = f.unit !== "lakhs" ? `Converted from ${f.unit} (${f.id})` : `Filed (${f.id})`;
+
+        const isTinyOutlier =
+          f.unit === "lakhs" &&
+          rev !== null &&
+          rev > 0 &&
+          deduped.some(other =>
+            other.form === "Accounts" &&
+            other.id !== f.id &&
+            toLakhs(other.revenue, other.unit) >= rev * 25
+          );
+
+        if (isTinyOutlier) {
+          issues.push({
+            type: "warn",
+            label: "Warning",
+            title: `Suspected unit typo (FY ${f.financial_year}, ${f.id})`,
+            desc: `Listed as ${f.revenue}L revenue / ${f.profit}L profit, which is over 25× smaller than other years. Likely entered in <em>crores</em> instead of <em>lakhs</em> (₹${(rev * 100).toFixed(0)}L / ₹${(prof * 100).toFixed(0)}L).`
+          });
+          if (applyTypoFix) {
+            rev = rev * 100;
+            prof = prof * 100;
+            note = `Adjusted lakhs→crores typo (${f.id})`;
+          } else {
+            note = `RAW unit typo shown (${f.id})`;
+          }
+        }
+
+        if (accountsByYear[f.financial_year]) {
+          issues.push({
+            type: "fixed",
+            label: "Auto-Fixed",
+            title: `Revised accounts (${f.financial_year})`,
+            desc: `Replaced ${accountsByYear[f.financial_year].id} with ${f.id} (${f.note || "Later filing"}).`
+          });
+        }
+        accountsByYear[f.financial_year] = { id: f.id, fy: f.financial_year, rev, prof, note };
+      }
+
+      const unitsUsed = [...new Set(deduped.filter(f => f.unit).map(f => f.unit))];
+      if (unitsUsed.length > 1) {
+        issues.push({
+          type: "fixed",
+          label: "Auto-Fixed",
+          title: "Mixed currency units",
+          desc: `Filings switch between <code>${unitsUsed.join("</code>, <code>")}</code>. All figures were normalized to ₹ Lakhs.`
+        });
+      }
+
+      const allYears = Object.keys(accountsByYear).sort();
+      const rows = [];
+      for (let i = 0; i < allYears.length; i++) {
+        const fy = allYears[i];
+        rows.push(accountsByYear[fy]);
+
+        if (i < allYears.length - 1) {
+          const startYear = parseInt(fy.split("-")[0], 10);
+          const nextStartYear = parseInt(allYears[i + 1].split("-")[0], 10);
+          for (let y = startYear + 1; y < nextStartYear; y++) {
+            const missingFy = `${y}-${String(y + 1).slice(-2)}`;
+            rows.push({ fy: missingFy, rev: null, prof: null, note: "Missing accounts filing" });
+            issues.push({
+              type: "warn",
+              label: "Warning",
+              title: `Missing financial year (${missingFy})`,
+              desc: `No Accounts filing exists between ${fy} and ${allYears[i + 1]}. Shown as a gap rather than a zero.`
+            });
+          }
+        }
+      }
+
+      const annualReturns = deduped.filter(f => f.form === "Annual return").length;
+      if (annualReturns < allYears.length) {
+        issues.push({
+          type: "warn",
+          label: "Warning",
+          title: "Incomplete annual returns",
+          desc: `Only ${annualReturns} Annual Return filings are present across ${allYears.length} financial years.`
+        });
+      }
+
+      deduped.sort((a, b) => (a.isoDate || "").localeCompare(b.isoDate || ""));
+      return { deduped, rows, issues };
+    }
+
+    function renderIssues(issues) {
+      const counts = {
+        all: issues.length,
+        error: issues.filter(i => i.type === "error").length,
+        warn: issues.filter(i => i.type === "warn").length,
+        fixed: issues.filter(i => i.type === "fixed").length
+      };
+
+      document.getElementById("dqFilters").innerHTML = `
+        <button class="dq-filter-btn ${issueFilter === "all" ? "active" : ""}" onclick="setIssueFilter('all')">All (${counts.all})</button>
+        <button class="dq-filter-btn ${issueFilter === "error" ? "active" : ""}" onclick="setIssueFilter('error')">Errors (${counts.error})</button>
+        <button class="dq-filter-btn ${issueFilter === "warn" ? "active" : ""}" onclick="setIssueFilter('warn')">Warnings (${counts.warn})</button>
+        <button class="dq-filter-btn ${issueFilter === "fixed" ? "active" : ""}" onclick="setIssueFilter('fixed')">Auto-Fixed (${counts.fixed})</button>
+      `;
+
+      const filtered = issueFilter === "all" ? issues : issues.filter(i => i.type === issueFilter);
+      document.getElementById("issuesList").innerHTML = filtered.length
+        ? filtered.map(i => `
+            <tr>
+              <td>
+                <span class="dq-status ${i.type}">
+                  <span class="dq-dot"></span>${i.label}
+                </span>
+              </td>
+              <td class="dq-issue-name">${i.title}</td>
+              <td class="dq-issue-detail">${i.desc}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="3" style="color:var(--muted);text-align:center;padding:18px;">No items in this category.</td></tr>`;
+    }
+
+    function setIssueFilter(type) {
+      issueFilter = type;
+      const { issues } = processData(currentData);
+      renderIssues(issues);
+    }
+
+    function render() {
+      const { deduped, rows, issues } = processData(currentData);
+      document.getElementById("companyName").textContent = currentData.company || "Unnamed Company";
+
+      const validRows = rows.filter(r => r.rev !== null);
+      const first = validRows[0];
+      const latest = validRows[validRows.length - 1];
+
+      if (first && latest) {
+        const events = [];
+        const allotment = deduped.find(f => f.form === "Share allotment" && f.raised_inr);
+        if (allotment) events.push(`raised ₹${(allotment.raised_inr / 100000).toFixed(0)}L via share allotment (${allotment.isoDate.slice(0, 4)})`);
+
+        const loan = deduped.find(f => f.form === "Loan registered" && f.amount_inr);
+        if (loan) events.push(`took a ₹${(loan.amount_inr / 10000000).toFixed(1)} Cr loan${loan.lender ? " from " + loan.lender : ""} (${loan.isoDate.slice(0, 4)})`);
+
+        const leftDir = deduped.find(f => f.form === "Director left" && f.name);
+        const joinedDir = deduped.find(f => f.form === "Director joined" && f.name);
+        if (leftDir && joinedDir) events.push(`saw a director transition (${leftDir.name} → ${joinedDir.name})`);
+
+        const extra = events.length ? ` Along the way, it ${events.join(", ")}.` : "";
+        document.getElementById("storyText").textContent =
+          `${currentData.company || "This company"} started with ₹${first.rev.toFixed(1)}L revenue (₹${first.prof.toFixed(1)}L profit) in FY ${first.fy} and reached ₹${latest.rev.toFixed(1)}L revenue (₹${latest.prof.toFixed(1)}L profit) by FY ${latest.fy}.${extra}`;
+        document.getElementById("fyRangeBadge").textContent = `FY ${first.fy} to FY ${latest.fy}`;
+      } else {
+        document.getElementById("storyText").textContent = "No Accounts filings found in the provided JSON to summarize.";
+        document.getElementById("fyRangeBadge").textContent = "No financial years";
+      }
+
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="hero-stat">
+          <div class="stat-label">Latest Revenue (FY ${latest ? latest.fy : "—"})</div>
+          <div class="stat-value">${latest ? "₹" + latest.rev.toFixed(1) + "L" : "—"}</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-label">Latest Profit (FY ${latest ? latest.fy : "—"})</div>
+          <div class="stat-value" style="color: ${latest && latest.prof >= 0 ? "var(--green)" : "var(--red)"}">
+            ${latest ? "₹" + latest.prof.toFixed(1) + "L" : "—"}
+          </div>
+          <div class="stat-note">${latest && latest.rev ? ((latest.prof / latest.rev) * 100).toFixed(1) + "% margin" : ""}</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-label">Clean Filings</div>
+          <div class="stat-value">${deduped.length}</div>
+          <div class="stat-note">From ${currentData.filings.length} raw records</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-label">Data Issues Flagged</div>
+          <div class="stat-value" style="color: var(--amber)">${issues.length}</div>
+        </div>
+      `;
+
+      document.getElementById("financeTableBody").innerHTML = rows.length
+        ? rows.map(r => {
+            const isMissing = r.rev === null;
+
+            let plHtml = `<span class="pl-pill empty">—</span>`;
+            if (r.prof !== null) {
+              const isProfit = r.prof >= 0;
+              plHtml = `<span class="pl-pill ${isProfit ? "profit" : "loss"}">${isProfit ? "▲" : "▼"} ${r.prof.toFixed(1)}</span>`;
+            }
+
+            return `
+              <tr class="${isMissing ? "missing-row" : ""}">
+                <td><span class="fy-badge">${r.fy}</span></td>
+                <td style="text-align: right;" class="rev-cell">
+                  ${isMissing ? "—" : r.rev.toFixed(1)}
+                </td>
+                <td style="text-align: right;">${plHtml}</td>
+                <td><span class="note-badge">${r.note}</span></td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:18px;">No financial records available.</td></tr>`;
+
+      const ctx = document.getElementById("financeChart").getContext("2d");
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: rows.map(r => r.fy),
+          datasets: [
+            {
+              label: "Revenue (₹ Lakhs)",
+              data: rows.map(r => r.rev),
+              backgroundColor: "#1d4ed8",
+              borderRadius: 6
+            },
+            {
+              label: "Profit (₹ Lakhs)",
+              data: rows.map(r => (r.prof !== null && r.prof >= 0 ? r.prof : null)),
+              backgroundColor: "#059669",
+              borderRadius: 6
+            },
+            {
+              label: "Loss (₹ Lakhs)",
+              data: rows.map(r => (r.prof !== null && r.prof < 0 ? r.prof : null)),
+              backgroundColor: "#dc2626",
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom" }
+          },
+          scales: {
+            y: { beginAtZero: true }
+          }
+        }
+      });
+
+      document.getElementById("timeline").innerHTML = deduped.length
+        ? deduped.map(f => {
+            const isWarn = f.note === "Revised" || issues.some(i => i.type === "warn" && i.title.includes(f.id));
+            const isBad = issues.some(i => i.type === "error" && i.desc.includes(f.id));
+            let detail = "";
+            if (f.directors) detail = `Directors: ${f.directors.join(", ")} | Capital: ₹${(f.capital_inr / 100000).toFixed(1)}L`;
+            else if (f.form === "Accounts") detail = `FY ${f.financial_year} — Rev: ${f.revenue} ${f.unit}, Profit: ${f.profit} ${f.unit}${f.note ? " (" + f.note + ")" : ""}`;
+            else if (f.form === "Annual return") detail = `FY ${f.financial_year} — ${f.shareholders} shareholders`;
+            else if (f.raised_inr) detail = `${f.shares.toLocaleString()} shares allotted, raised ₹${(f.raised_inr / 100000).toFixed(1)}L`;
+            else if (f.amount_inr) detail = `${f.lender} — ₹${(f.amount_inr / 10000000).toFixed(2)} Cr${isBad ? " (⚠ Dated before loan registration!)" : ""}`;
+            else if (f.name) detail = f.name;
+
+            return `
+              <div class="tl-item ${isBad ? "bad" : isWarn ? "warn" : ""}">
+                <div class="tl-date">${f.isoDate || "Unknown date"} • ${f.id}</div>
+                <details class="tl-details">
+                  <summary>${f.form} <span class="tl-arrow">▼</span></summary>
+                  <div class="tl-desc">${detail}</div>
+                </details>
+              </div>
+            `;
+          }).join("")
+        : `<p style="color:var(--muted);grid-column:1 / -1;">No filings to display.</p>`;
+
+      renderIssues(issues);
+    }
+
+    function toggleTypoFix() {
+      applyTypoFix = !applyTypoFix;
+      const btn = document.getElementById("fixTypoBtn");
+      btn.classList.toggle("active", applyTypoFix);
+      btn.textContent = `Unit Typo Fix: ${applyTypoFix ? "ON" : "OFF (Raw)"}`;
+      render();
+    }
+
+    function loadFromTextarea() {
+      const raw = document.getElementById("jsonInput").value.trim();
+      const alertBox = document.getElementById("inputAlert");
+
+      if (!raw) {
+        alertBox.className = "alert error";
+        alertBox.textContent = "Input is empty. Please paste a valid filings JSON object.";
+        return;
+      }
+      if (raw.length > 500000) {
+        alertBox.className = "alert error";
+        alertBox.textContent = "Input is too large (over 500 KB). Please provide a smaller JSON file.";
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.filings)) {
+          throw new Error("Missing 'filings' array.");
+        }
+        currentData = parsed;
+        alertBox.className = "alert ok";
+        alertBox.textContent = `Loaded ${parsed.filings.length} filing records successfully.`;
+        render();
+      } catch (err) {
+        alertBox.className = "alert error";
+        alertBox.textContent = "Invalid JSON: " + err.message;
+      }
+    }
+
+    function resetSample() {
+      currentData = SAMPLE_DATA;
+      document.getElementById("jsonInput").value = "";
+      document.getElementById("inputAlert").className = "alert";
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
